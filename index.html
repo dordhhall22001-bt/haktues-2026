@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disability Helpers Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Disability Helpers Platform</h1>
+        <nav id="navbar">
+            <button id="nav-logout" class="hidden">Logout</button>
+        </nav>
+    </header>
+
+    <main id="app-container">
+        <!-- Home / Selection View -->
+        <section id="view-home" class="view">
+            <h2>Welcome</h2>
+            <p>Please select your role:</p>
+            <div class="role-selection">
+                <button id="btn-role-helper">I want to help (Student/Young person)</button>
+                <button id="btn-role-needy">I need help (Person with disability)</button>
+            </div>
+        </section>
+
+        <!-- Authentication View -->
+        <section id="view-auth" class="view hidden">
+            <h2 id="auth-title">Login / Register</h2>
+            <div class="auth-forms">
+                <form id="form-login">
+                    <h3>Login</h3>
+                    <input type="text" id="login-name" placeholder="Your Name" required>
+                    <button type="submit">Login</button>
+                    <div id="login-error" class="error"></div>
+                </form>
+
+                <form id="form-register">
+                    <h3>Register</h3>
+                    <input type="text" id="register-name" placeholder="Your Name" required>
+                    <button type="submit">Register</button>
+                    <div id="register-error" class="error"></div>
+                </form>
+            </div>
+            <button id="btn-back-home">Back to Home</button>
+        </section>
+
+        <!-- Helper Dashboard View -->
+        <section id="view-helper" class="view hidden">
+            <h2>Helper Dashboard</h2>
+            <h3 id="helper-welcome"></h3>
+
+            <div class="dashboard-section">
+                <h4>Add Availability Slot</h4>
+                <form id="form-add-availability">
+                    <label>Date: <input type="date" id="avail-date" required></label>
+                    <label>Time: <input type="time" id="avail-time" required></label>
+                    <label>Location: <input type="text" id="avail-location" placeholder="e.g. Downtown, NY" required></label>
+                    <button type="submit">Add Availability</button>
+                </form>
+            </div>
+
+            <div class="dashboard-section">
+                <h4>Your Schedule</h4>
+                <ul id="list-availabilities" class="item-list">
+                    <!-- Availabilities will be populated here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Needy Dashboard View -->
+        <section id="view-needy" class="view hidden">
+            <h2>Needs Dashboard</h2>
+            <h3 id="needy-welcome"></h3>
+
+            <div class="dashboard-section">
+                <h4>Request Help</h4>
+                <form id="form-add-need">
+                    <label>Date: <input type="date" id="need-date" required></label>
+                    <label>Preferred Time: <input type="time" id="need-time" required></label>
+                    <label>Location: <input type="text" id="need-location" placeholder="e.g. Downtown, NY" required></label>
+                    <label>Description: <textarea id="need-description" placeholder="What kind of help do you need?" required></textarea></label>
+                    <button type="submit">Submit Request</button>
+                </form>
+            </div>
+
+            <div class="dashboard-section">
+                <h4>Your Requests</h4>
+                <ul id="list-needs" class="item-list">
+                    <!-- Needs will be populated here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Matching View -->
+        <section id="view-matches" class="view hidden">
+            <h2>Available Helpers</h2>
+            <p>For your request on <span id="match-req-date"></span> at <span id="match-req-time"></span> in <span id="match-req-location"></span></p>
+
+            <ul id="list-matches" class="item-list">
+                <!-- Matches will be populated here -->
+            </ul>
+
+            <button id="btn-back-needy">Back to Dashboard</button>
+        </section>
+    </main>
+
+    <!-- Load module script -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
