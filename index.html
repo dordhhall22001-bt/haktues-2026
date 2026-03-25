@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Help Connect</h1>
+        <div id="user-info" class="hidden">
+            <span id="user-name-display"></span>
+            <button id="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <!-- Login/Register View -->
+        <section id="auth-view" class="view">
+            <h2>Welcome</h2>
+            <div class="auth-forms">
+                <div class="form-container">
+                    <h3>Register</h3>
+                    <form id="register-form">
+                        <input type="text" id="reg-name" placeholder="Name" required>
+                        <select id="reg-role" required>
+                            <option value="">Select Role</option>
+                            <option value="helper">I want to help (Student/Young Person)</option>
+                            <option value="seeker">I need help (Person with disabilities)</option>
+                        </select>
+                        <button type="submit">Register & Login</button>
+                    </form>
+                </div>
+
+                <div class="form-container">
+                    <h3>Login</h3>
+                    <form id="login-form">
+                        <input type="text" id="login-name" placeholder="Name" required>
+                        <button type="submit">Login</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Helper Dashboard -->
+        <section id="helper-dashboard" class="view hidden">
+            <h2>Helper Dashboard</h2>
+
+            <div class="form-container">
+                <h3>Add Availability</h3>
+                <form id="add-availability-form">
+                    <input type="date" id="avail-date" required>
+                    <input type="time" id="avail-time" required>
+                    <input type="text" id="avail-location" placeholder="Location" required>
+                    <button type="submit">Add to Schedule</button>
+                </form>
+            </div>
+
+            <div class="list-container">
+                <h3>My Schedule</h3>
+                <ul id="helper-schedule-list"></ul>
+            </div>
+        </section>
+
+        <!-- Seeker Dashboard -->
+        <section id="seeker-dashboard" class="view hidden">
+            <h2>Seeker Dashboard</h2>
+
+            <div class="form-container">
+                <h3>Request Help</h3>
+                <form id="request-help-form">
+                    <input type="date" id="req-date" required>
+                    <input type="time" id="req-time" required>
+                    <input type="text" id="req-location" placeholder="Location" required>
+                    <textarea id="req-description" placeholder="Description of the need" required></textarea>
+                    <button type="submit">Find Helpers</button>
+                </form>
+            </div>
+
+            <div class="list-container">
+                <h3>My Requests</h3>
+                <ul id="seeker-requests-list"></ul>
+            </div>
+        </section>
+
+        <!-- Matching View -->
+        <section id="matching-view" class="view hidden">
+            <h2>Available Helpers</h2>
+            <button id="back-to-seeker-dash">Back to Dashboard</button>
+            <div id="current-need-info"></div>
+            <div class="list-container">
+                <ul id="matching-helpers-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
